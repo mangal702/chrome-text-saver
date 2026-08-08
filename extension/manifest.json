@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Text Saver",
+  "version": "1.0.0",
+  "description": "Save selected Chrome text directly to a Notepad file.",
+  "permissions": ["contextMenus", "notifications", "commands"],
+  "host_permissions": ["http://127.0.0.1:5000/*"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "save-selected-text": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X"
+      },
+      "description": "Save selected text"
+    }
+  }
+}
